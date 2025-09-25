@@ -1,0 +1,23 @@
+:host {
+  display: block;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  &:focus {
+    left: 1rem;
+    top: 1rem;
+    width: auto;
+    height: auto;
+    padding: 0.75rem 1rem;
+    background: #2B4C7E;
+    color: white;
+    border-radius: 9999px;
+    z-index: 1000;
+  }
+}

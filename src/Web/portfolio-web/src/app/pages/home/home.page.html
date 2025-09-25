@@ -1,0 +1,42 @@
+<section class="max-w-6xl mx-auto px-6 py-16 space-y-24">
+  <app-hero
+    title="Backend .NET Architect + Mobile Lead"
+    subtitle="Diseño plataformas resilientes con ASP.NET Core, Azure y experiencias móviles Kotlin Multiplatform y .NET MAUI."
+    [ctas]="[
+      { label: 'Ver proyectos', link: '/projects' },
+      { label: 'Descargar CV', link: '/assets/cv.pdf', kind: 'secondary' }
+    ]"
+  ></app-hero>
+
+  <section>
+    <h2 class="section-title">Expertise destacado</h2>
+    <div class="grid gap-6 md:grid-cols-4 mt-8">
+      <app-metric-card value="APIs .NET" label="Senior Backend"></app-metric-card>
+      <app-metric-card value="KMP" label="Arquitectura compartida"></app-metric-card>
+      <app-metric-card value=".NET MAUI" label="Modernización"></app-metric-card>
+      <app-metric-card value="Observabilidad" label="SLO Driven"></app-metric-card>
+    </div>
+  </section>
+
+  <section>
+    <header class="flex items-center justify-between">
+      <h2 class="section-title">Proyectos recientes</h2>
+      <a routerLink="/projects" class="text-brand">Ver todos</a>
+    </header>
+    <div class="grid gap-8 md:grid-cols-3 mt-10">
+      <app-project-card *ngFor="let project of projects()" [project]="project"></app-project-card>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Impacto en números</h2>
+    <app-kpi-strip [kpis]="highlights"></app-kpi-strip>
+  </section>
+
+  <section>
+    <h2 class="section-title">Testimonios</h2>
+    <div class="grid gap-6 md:grid-cols-2 mt-8">
+      <app-testimonial-card *ngFor="let testimonial of testimonials()" [testimonial]="testimonial"></app-testimonial-card>
+    </div>
+  </section>
+</section>

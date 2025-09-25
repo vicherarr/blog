@@ -1,0 +1,19 @@
+<section class="max-w-5xl mx-auto px-6 py-16 space-y-8">
+  <header class="space-y-3">
+    <h1 class="section-title">Charlas & Comunidad</h1>
+    <p class="text-slate-600 dark:text-slate-300">Compartiendo aprendizajes sobre resiliencia en .NET, KMP en producción y liderazgo técnico.</p>
+  </header>
+  <ul class="space-y-4">
+    <li *ngFor="let talk of talks()" class="card p-6 flex flex-col gap-2">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-semibold">{{ talk.title }}</h2>
+        <span class="text-sm text-slate-500">{{ talk.date | date:'MMM yyyy' }}</span>
+      </div>
+      <div class="text-sm text-slate-500">{{ talk.event }} — {{ talk.location }}</div>
+      <div class="flex gap-4 text-sm">
+        <a *ngIf="talk.slideUrl" [href]="talk.slideUrl" class="text-brand" target="_blank" rel="noopener">Slides</a>
+        <a *ngIf="talk.videoUrl" [href]="talk.videoUrl" class="text-brand" target="_blank" rel="noopener">Video</a>
+      </div>
+    </li>
+  </ul>
+</section>

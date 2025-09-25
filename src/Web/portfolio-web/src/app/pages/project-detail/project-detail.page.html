@@ -1,0 +1,33 @@
+<section *ngIf="project() as project" class="max-w-5xl mx-auto px-6 py-16 space-y-12">
+  <header class="space-y-3">
+    <p class="text-sm text-brand uppercase tracking-widest">{{ project.role }} • {{ project.duration }}</p>
+    <h1 class="section-title">{{ project.title }}</h1>
+    <p class="text-slate-600 dark:text-slate-300">{{ project.summary }}</p>
+    <app-share-buttons [url]="'https://miportafolio.dev/projects/' + project.slug" [text]="project.title"></app-share-buttons>
+  </header>
+
+  <app-project-gallery [images]="project.gallery"></app-project-gallery>
+
+  <section class="grid md:grid-cols-2 gap-6">
+    <article class="card p-6 space-y-2">
+      <h2 class="font-semibold text-lg">KPIs</h2>
+      <ul>
+        <li *ngFor="let metric of project.metrics | keyvalue" class="flex justify-between text-sm">
+          <span>{{ metric.key }}</span>
+          <span class="font-semibold">{{ metric.value }}</span>
+        </li>
+      </ul>
+    </article>
+    <article class="card p-6 space-y-2">
+      <h2 class="font-semibold text-lg">Tecnologías</h2>
+      <ul class="flex flex-wrap gap-2 text-xs">
+        <li *ngFor="let tech of project.techStack" class="px-3 py-1 rounded-full border border-slate-300">{{ tech }}</li>
+      </ul>
+      <div class="pt-4 space-y-1">
+        <a *ngFor="let link of project.links | keyvalue" [href]="link.value" target="_blank" rel="noopener" class="text-brand text-sm">{{ link.key }}</a>
+      </div>
+    </article>
+  </section>
+
+  <article class="prose dark:prose-invert max-w-none" [innerHTML]="project.caseStudyHtml"></article>
+</section>

@@ -1,0 +1,37 @@
+version: '3.9'
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      SA_PASSWORD: "Your_password123"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.api
+    environment:
+      ASPNETCORE_URLS: http://+:5000
+      ConnectionStrings__Sql: "Server=sqlserver;Database=Portfolio;User Id=sa;Password=Your_password123;TrustServerCertificate=True;"
+      ConnectionStrings__Redis: "redis:6379"
+      BlobStorage__ConnectionString: "UseDevelopmentStorage=true"
+    ports:
+      - "5000:5000"
+    depends_on:
+      - sqlserver
+      - redis
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile.web
+    environment:
+      API_URL: "http://api:5000/api"
+    ports:
+      - "4200:4000"
+    depends_on:
+      - api

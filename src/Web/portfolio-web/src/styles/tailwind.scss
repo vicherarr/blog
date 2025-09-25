@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  @apply bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 ease-[cubic-bezier(0.2,0.6,0.2,1)];
+}
+
+.section-title {
+  @apply font-serif text-3xl md:text-4xl font-semibold tracking-tight;
+}
+
+.card {
+  @apply rounded-xl shadow-soft bg-white/90 dark:bg-slate-900/80 backdrop-blur border border-slate-200/60 dark:border-slate-700/60;
+}
+
+.btn-primary {
+  @apply inline-flex items-center gap-2 rounded-full bg-brand text-white px-6 py-3 font-medium shadow-soft hover:-translate-y-0.5 transition-transform duration-200 ease-[cubic-bezier(0.2,0.6,0.2,1)];
+}
+
+.btn-secondary {
+  @apply inline-flex items-center gap-2 rounded-full border border-brand text-brand px-6 py-3 font-medium hover:bg-brand/10 transition-colors duration-200 ease-[cubic-bezier(0.2,0.6,0.2,1)];
+}
