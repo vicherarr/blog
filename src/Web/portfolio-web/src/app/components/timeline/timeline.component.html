@@ -1,0 +1,8 @@
+<ol class="relative border-s border-slate-200 dark:border-slate-800 ml-4 space-y-8">
+  <li *ngFor="let item of items" class="pl-6">
+    <div class="absolute -left-3 mt-1 h-3 w-3 rounded-full bg-brand"></div>
+    <h4 class="font-semibold">{{ item.title }}</h4>
+    <div class="text-sm text-slate-500">{{ item.org }} • {{ item.start | date:'MMM yyyy' }} - {{ item.end ? (item.end | date:'MMM yyyy') : 'Actualidad' }}</div>
+    <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">{{ item.description }}</p>
+  </li>
+</ol>

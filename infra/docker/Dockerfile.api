@@ -1,0 +1,18 @@
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+WORKDIR /app
+EXPOSE 5000
+
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY ../../Portfolio.sln ./
+COPY ../../src/Api/Portfolio.Api/Portfolio.Api.csproj src/Api/Portfolio.Api/
+COPY ../../src/Api/Portfolio.Api.Tests/Portfolio.Api.Tests.csproj src/Api/Portfolio.Api.Tests/
+COPY ../../src/Shared/Portfolio.Contracts/Portfolio.Contracts.csproj src/Shared/Portfolio.Contracts/
+RUN dotnet restore
+COPY ../../ .
+RUN dotnet publish src/Api/Portfolio.Api/Portfolio.Api.csproj -c Release -o /app/publish
+
+FROM base AS final
+WORKDIR /app
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "Portfolio.Api.dll"]

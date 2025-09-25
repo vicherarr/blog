@@ -1,0 +1,12 @@
+<section class="hero">
+  <div class="hero__content">
+    <h1>{{ title }}</h1>
+    <p>{{ subtitle }}</p>
+    <div class="hero__ctas">
+      <a *ngFor="let cta of ctas" [routerLink]="cta.link" [ngClass]="cta.kind === 'secondary' ? 'btn-secondary' : 'btn-primary'">{{ cta.label }}</a>
+    </div>
+  </div>
+  <div class="hero__visual" aria-hidden="true">
+    <lottie-player src="assets/lottie/hero.json" background="transparent" speed="1" loop autoplay></lottie-player>
+  </div>
+</section>

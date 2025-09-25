@@ -1,0 +1,8 @@
+<article *ngIf="post() as post" class="max-w-3xl mx-auto px-6 py-16 space-y-8">
+  <header class="space-y-3">
+    <p class="text-sm text-slate-500">{{ post.publishedAt | date:'dd MMM yyyy' }} • {{ post.readingTimeMinutes }} min</p>
+    <h1 class="section-title">{{ post.title }}</h1>
+    <app-share-buttons [url]="'https://miportafolio.dev/blog/' + post.slug" [text]="post.title"></app-share-buttons>
+  </header>
+  <div class="prose dark:prose-invert max-w-none" [innerHTML]="post.contentHtml"></div>
+</article>

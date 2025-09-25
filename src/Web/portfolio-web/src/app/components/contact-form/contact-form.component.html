@@ -1,0 +1,18 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4" novalidate>
+  <div>
+    <label class="block text-sm font-medium" for="contact-name">Nombre</label>
+    <input id="contact-name" type="text" formControlName="name" class="w-full rounded-xl border border-slate-200 px-4 py-3 dark:bg-slate-900" required />
+    <p class="text-xs text-red-500" *ngIf="form.controls.name.touched && form.controls.name.invalid">Ingresa tu nombre.</p>
+  </div>
+  <div>
+    <label class="block text-sm font-medium" for="contact-email">Email</label>
+    <input id="contact-email" type="email" formControlName="email" class="w-full rounded-xl border border-slate-200 px-4 py-3 dark:bg-slate-900" required />
+    <p class="text-xs text-red-500" *ngIf="form.controls.email.touched && form.controls.email.invalid">Email inválido.</p>
+  </div>
+  <div>
+    <label class="block text-sm font-medium" for="contact-message">Mensaje</label>
+    <textarea id="contact-message" formControlName="message" rows="5" class="w-full rounded-xl border border-slate-200 px-4 py-3 dark:bg-slate-900" required></textarea>
+    <p class="text-xs text-red-500" *ngIf="form.controls.message.touched && form.controls.message.invalid">Cuéntame sobre tu proyecto.</p>
+  </div>
+  <button type="submit" class="btn-primary" [disabled]="sending()">{{ sending() ? 'Enviando…' : 'Enviar mensaje' }}</button>
+</form>

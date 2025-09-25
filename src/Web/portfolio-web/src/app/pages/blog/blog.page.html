@@ -1,0 +1,14 @@
+<section class="max-w-4xl mx-auto px-6 py-16 space-y-10">
+  <header class="space-y-3">
+    <h1 class="section-title">Insights</h1>
+    <p class="text-slate-600 dark:text-slate-300">Reflexiones sobre liderazgo técnico, observabilidad y experiencias móviles multiplataforma.</p>
+  </header>
+
+  <article *ngFor="let post of posts()" class="card p-6 space-y-3">
+    <h2 class="text-2xl font-semibold">
+      <a [routerLink]="['/blog', post.slug]">{{ post.title }}</a>
+    </h2>
+    <p class="text-sm text-slate-500">{{ post.publishedAt | date:'dd MMM yyyy' }} • {{ post.readingTimeMinutes }} min</p>
+    <p class="text-slate-600 dark:text-slate-300">{{ post.summary }}</p>
+  </article>
+</section>

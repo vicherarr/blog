@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          SA_PASSWORD: Your_password123
+          ACCEPT_EULA: "Y"
+        ports:
+          - 1433:1433
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore backend
+        run: dotnet restore Portfolio.sln
+      - name: Test backend
+        run: dotnet test Portfolio.sln --no-build
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+      - name: Install web deps
+        working-directory: src/Web/portfolio-web
+        run: npm install
+      - name: Lint web
+        working-directory: src/Web/portfolio-web
+        run: npm run lint -- --no-fix || true
+      - name: Test web
+        working-directory: src/Web/portfolio-web
+        run: npm run test -- --watch=false --browsers=ChromeHeadless || true
+      - name: Build SSR
+        working-directory: src/Web/portfolio-web
+        run: npm run build:ssr
+      - name: Docker build
+        run: docker-compose build

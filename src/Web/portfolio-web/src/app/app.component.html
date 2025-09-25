@@ -1,0 +1,30 @@
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="sticky top-0 z-50 backdrop-blur bg-white/70 dark:bg-slate-950/70 border-b border-slate-200/60 dark:border-slate-800/60">
+  <div class="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
+    <a class="font-serif text-2xl tracking-tight" routerLink="/">Jhon Doe</a>
+    <nav class="hidden md:flex items-center gap-6 text-sm uppercase tracking-wide">
+      <a routerLink="/projects" routerLinkActive="text-brand" class="hover:text-brand transition-colors">Proyectos</a>
+      <a routerLink="/expertise" routerLinkActive="text-brand">Expertise</a>
+      <a routerLink="/talks" routerLinkActive="text-brand">Charlas</a>
+      <a routerLink="/testimonials" routerLinkActive="text-brand">Testimonios</a>
+      <a routerLink="/blog" routerLinkActive="text-brand">Insights</a>
+      <a routerLink="/contact" class="btn-primary text-xs">Trabajemos juntos</a>
+    </nav>
+    <button type="button" class="rounded-full border border-slate-300 dark:border-slate-700 p-2" (click)="toggleTheme()" aria-label="Cambiar tema">
+      <span class="material-symbols-rounded">contrast</span>
+    </button>
+  </div>
+</header>
+<main id="contenido" class="min-h-screen bg-gradient-to-b from-slate-50 via-white to-white dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+  <router-outlet></router-outlet>
+</main>
+<footer class="border-t border-slate-200 dark:border-slate-800 py-12">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="text-sm text-slate-500 dark:text-slate-400">© {{ (new Date()).getFullYear() }} Jhon Doe — Backend .NET & Mobile Architect.</div>
+    <div class="flex gap-4">
+      <a href="https://www.linkedin.com" aria-label="LinkedIn" target="_blank" rel="noopener" class="hover:text-brand">LinkedIn</a>
+      <a href="https://github.com" aria-label="GitHub" target="_blank" rel="noopener" class="hover:text-brand">GitHub</a>
+      <a routerLink="/privacy" class="hover:text-brand">Privacidad</a>
+    </div>
+  </div>
+</footer>

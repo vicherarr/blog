@@ -1,0 +1,19 @@
+<section class="grid gap-8 md:grid-cols-2">
+  <div *ngFor="let group of groups()" class="card p-6">
+    <header class="flex items-center justify-between">
+      <h3 class="font-serif text-2xl">{{ group[0] }}</h3>
+      <span class="text-xs uppercase tracking-widest text-slate-500">{{ group[1].length }} skills</span>
+    </header>
+    <ul class="mt-4 space-y-3">
+      <li *ngFor="let skill of group[1]" class="flex items-center justify-between">
+        <div>
+          <div class="font-medium">{{ skill.name }}</div>
+          <div class="text-xs text-slate-500">{{ skill.years }} años</div>
+        </div>
+        <div class="flex gap-1" aria-hidden="true">
+          <span *ngFor="let star of [].constructor(5); let i = index" class="w-2 h-2 rounded-full" [ngClass]="i < skill.level ? 'bg-brand' : 'bg-slate-300 dark:bg-slate-600'"></span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
